@@ -29,7 +29,6 @@ swift test
 - Converts `HTTPClientResponse` headers to `HTTPFields`
 - Default `httpClient` implementation (`.shared`)
 - Default encoder/decoder implementations for `JSONEncoder`/`JSONDecoder`
-- 10 MB response body limit
 - 30 second timeout
 
 ## Directory Structure

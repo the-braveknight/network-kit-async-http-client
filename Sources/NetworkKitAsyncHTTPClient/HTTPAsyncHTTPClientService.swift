@@ -87,9 +87,14 @@ extension HTTPAsyncHTTPClientService {
         let httpClientRequest = try buildHTTPClientRequest(for: request)
         let httpClientResponse = try await httpClient.execute(httpClientRequest, timeout: .seconds(30))
 
-        let data = try await httpClientResponse.body.collect(upTo: 10 * 1024 * 1024) // 10 MB limit
-        let responseData = Data(buffer: data)
-
+        var responseData = Data()
+        
+        for try await var chunk in httpClientResponse.body {
+            if let bytes = chunk.readBytes(length: chunk.readableBytes) {
+                responseData.append(contentsOf: bytes)
+            }
+        }
+        
         let responseDecoder = request.components.decoder ?? decoder
         return Response(
             data: responseData,
@@ -131,7 +136,7 @@ extension HTTPAsyncHTTPClientService {
         if let body = request.components.body {
             let requestEncoder = request.components.encoder ?? encoder
             let bodyData = try body.encode(using: requestEncoder)
-            httpClientRequest.body = .bytes(ByteBuffer(data: bodyData))
+            httpClientRequest.body = .bytes(ByteBuffer(bytes: bodyData))
         }
 
         return httpClientRequest
