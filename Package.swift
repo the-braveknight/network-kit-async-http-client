@@ -5,22 +5,35 @@ import PackageDescription
 
 let package = Package(
     name: "network-kit-async-http-client",
+    platforms: [
+        .macOS(.v13),
+        .iOS(.v16),
+        .watchOS(.v9),
+        .tvOS(.v16)
+    ],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
-            name: "network-kit-async-http-client",
-            targets: ["network-kit-async-http-client"]
+            name: "NetworkKitAsyncHTTPClient",
+            targets: ["NetworkKitAsyncHTTPClient"]
         ),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/the-braveknight/network-kit.git", from: "1.0.0"),
+        .package(url: "https://github.com/swift-server/async-http-client.git", from: "1.21.0"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "network-kit-async-http-client"
+            name: "NetworkKitAsyncHTTPClient",
+            dependencies: [
+                .product(name: "NetworkKit", package: "network-kit"),
+                .product(name: "AsyncHTTPClient", package: "async-http-client")
+            ]
         ),
         .testTarget(
-            name: "network-kit-async-http-clientTests",
-            dependencies: ["network-kit-async-http-client"]
+            name: "NetworkKitAsyncHTTPClientTests",
+            dependencies: ["NetworkKitAsyncHTTPClient"]
         ),
     ]
 )
